@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="UXl3Arkk93X2fSmtigC0TE">
+<head data-page-node-id="gNViXaP2I6djPJXnX2DxzQ">
+  <meta charset="UTF-8" data-page-node-id="9Xs2MNeKjpOMFRX2U0Phz4" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" data-page-node-id="bCvVDBqoG2a6jvVvZh2hFr" />
+  <meta name="description" content="校园四级备考助手：高频词汇、作文模板、翻译练习与本地笔记，一个页面搞定四级日常复习。" data-page-node-id="iHXL8mNIKdL4OSzSTdHmJz" />
+  <title>校园四级备考助手</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" data-page-node-id="Yc06h0mNB6gK1srI7qIhAd" />
+  <link rel="stylesheet" href="./css/style.css" data-page-node-id="V3Kh74fVA4ySu9GwBZuxhU" />
+</head>
+<body data-page-node-id="n6v89plOIllshKdDbWQEn7">
+
+  <!--
+    SVG 图标精灵：把页面用到的图标集中定义在这里，
+    后续通过 <use href="#icon-xxx"> 复用，减少重复代码。
+  -->
+  <svg class="svg-sprite" aria-hidden="true" data-page-node-id="9KuDlDxYSEdIpeu1nuEp80">
+    <symbol id="icon-home" viewBox="0 0 24 24" data-page-node-id="0iC6MvAczku9AJ8m2iPMlY">
+      <path d="M3 10.5 12 3l9 7.5" data-page-node-id="wBQOnei1Hf8PiII5wH9RCU" /><path d="M5.5 9.5V21h13V9.5" data-page-node-id="fHofiVMACwiYGQsNtkEoc4" /><path d="M9.5 21v-6h5v6" data-page-node-id="kbLgaGnnq80U1IVqx22btw" />
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24" data-page-node-id="F1hElyzcQLrydL1TLRsjVt">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v18H6.5A2.5 2.5 0 0 1 4 18.5z" data-page-node-id="zjuiM9effQ7CYqO7P6w4hn" /><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20" data-page-node-id="hjXzLkXEdWWGrMr8m479TA" />
+    </symbol>
+    <symbol id="icon-pen" viewBox="0 0 24 24" data-page-node-id="6EKQxq9fgBeQgFW0J4RHxr">
+      <path d="M12 20h9" data-page-node-id="QAzDR1G4XXnBYUGjUB7F32" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4z" data-page-node-id="04ta8O4GAlddI7BaE7ciEf" />
+    </symbol>
+    <symbol id="icon-translate" viewBox="0 0 24 24" data-page-node-id="xdD2ez1u9zlxSbtR1YyTf2">
+      <path d="M4 6h9" data-page-node-id="5sCAa9zw6eaedDfRJRYTYE" /><path d="M8.5 3.5V6" data-page-node-id="GSV3RWjJTP80FyGJEojQuZ" /><path d="M6 10c1.4 2.3 3.2 3.9 5.6 5" data-page-node-id="fo4ordzhFJpmlWsWBQO7uy" /><path d="M13 21l4.5-10 4.5 10" data-page-node-id="bciaX4tHy6tNTybCqom7jT" /><path d="M14.8 17h5.4" data-page-node-id="FwFrGw5YYCNtOEOAKRigRd" />
+    </symbol>
+    <symbol id="icon-note" viewBox="0 0 24 24" data-page-node-id="t2OW8IkMFBKE8cNcrnsqEP">
+      <path d="M6 3h9l4 4v14H6z" data-page-node-id="5kgV5kDYUvDScVhILqtLw6" /><path d="M15 3v5h4" data-page-node-id="gKPqhl8i0PoJVOsl0wv4AG" /><path d="M9 12h6" data-page-node-id="pfB5XQotIUT6ffn68rQ8Jl" /><path d="M9 16h6" data-page-node-id="qdC1DjN8WYOHI32EuIrhI8" />
+    </symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24" data-page-node-id="AlvWWl1OyyMmmyzY9D7ywf"><path d="M5 12h14" data-page-node-id="HH77NkmbMOVWXmXAIOuzSS" /><path d="m13 6 6 6-6 6" data-page-node-id="a6uXBidzCt5nXawsQKs4V3" /></symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24" data-page-node-id="2swrBXeEYmPm16XLNVI2P1"><path d="M19 12H5" data-page-node-id="kgEXg9Ur1pR0WfvYW7AUvv" /><path d="m11 18-6-6 6-6" data-page-node-id="CkWHP1DpipBkjZiJL9c0Mn" /></symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24" data-page-node-id="d4qwKxiGEjaogF4qzxamU7"><path d="M9 9h10v10H9z" data-page-node-id="91zPhWdrQjmBHwCGmgyxrq" /><path d="M5 15H4V5h10v1" data-page-node-id="JHg5nN4nNnec9ve1FQtkVB" /></symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24" data-page-node-id="d0FpttDziqihhir8Hv9oBQ"><path d="m5 12.5 5 4.5L19 7" data-page-node-id="wQ4aeGXKA0n7XdkD5edIiz" /></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24" data-page-node-id="tzD6kfjirwgQvGQtiTwsaB"><circle cx="11" cy="11" r="6.5" data-page-node-id="S9e9S5wn68Fb7AmGmwTRsr" /><path d="m16 16 4.5 4.5" data-page-node-id="JhiAHobXXdlyFtSaTdRX6L" /></symbol>
+    <symbol id="icon-sparkles" viewBox="0 0 24 24" data-page-node-id="WXykPSD2J7usY0et0CcDzu"><path d="m12 3 1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8z" data-page-node-id="rLFNqzA1EvU3Bj8lEu6EEV" /><path d="m18.5 15.5.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" data-page-node-id="KCw4udtpJx80KEnib8VxlC" /></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24" data-page-node-id="7Re2zkrs4KRs6zrznPdh9c"><circle cx="12" cy="12" r="8.5" data-page-node-id="ZDilZsSzraARci9QgkEfI4" /><path d="M12 7v5l3.5 2" data-page-node-id="fS7orTySztzKXEXGQKjyRQ" /></symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24" data-page-node-id="h8NwbnFSS9rD1seeBxYkRP"><path d="M12 3 20 6v6c0 5-3.4 8.3-8 9-4.6-.7-8-4-8-9V6z" data-page-node-id="YwVND80JkiJ4choUKw9wqa" /><path d="m9 12 2 2 4-4" data-page-node-id="i4P9iVLwLjDkTlDLDvzuZG" /></symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24" data-page-node-id="YiCH5M9RjvlNMDGdFRLHLC"><path d="M20 12a8 8 0 1 1-2.4-5.7" data-page-node-id="PQH5ZiJ6BuIA5rpkWu9YQI" /><path d="M20 4v5h-5" data-page-node-id="CDROxfoQq6hzCJXg60HAxB" /></symbol>
+    <symbol id="icon-target" viewBox="0 0 24 24" data-page-node-id="CEZtTptUPnPwNneu9RGUld"><circle cx="12" cy="12" r="8.5" data-page-node-id="qdabBA6Pc4nEeBU7HRxqrC" /><circle cx="12" cy="12" r="4.5" data-page-node-id="O6Zb3AtpBShrSHC5T9Xg4A" /><circle cx="12" cy="12" r="1" data-page-node-id="8VvDerzhWRJ3eEL9ffGsOo" /></symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24" data-page-node-id="TQZy3YjE0KcqELdHBhWfCZ"><path d="M9 6h11" data-page-node-id="thhDPvfRg4X7EOKBCLRGAL" /><path d="M9 12h11" data-page-node-id="HfPEUlSoO75cd6yomUTwYU" /><path d="M9 18h11" data-page-node-id="OOfy8MebkWokMilwX2H2ay" /><path d="M4 6h.01" data-page-node-id="ghWbzToCDV9xCQpwAg7nOB" /><path d="M4 12h.01" data-page-node-id="OFu4Hy9MshZcjSBWtP18VV" /><path d="M4 18h.01" data-page-node-id="HnwiE5GyWphUivx4U3XciH" /></symbol>
+    <symbol id="icon-light" viewBox="0 0 24 24" data-page-node-id="d5XxewPPRAAIhvru5r3eCJ"><path d="M9 18h6" data-page-node-id="WG9Er5PXqbFbLfhStbRDgs" /><path d="M10 21h4" data-page-node-id="YxnIHPHweTkQUwgfYT7iLk" /><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5.9 1.2.9 2h5.4c0-.8.3-1.5.9-2A6 6 0 0 0 12 3z" data-page-node-id="5imskOqoTrfSEzGlowddjA" /></symbol>
+    <symbol id="icon-game" viewBox="0 0 24 24" data-page-node-id="21HePLjk7m7WwgjgNCyUCh">
+      <path d="M7 8h10a4 4 0 0 1 3.8 2.7l1.1 3.3a2.6 2.6 0 0 1-4.7 2.2L15 14H9l-2.2 2.2A2.6 2.6 0 0 1 2.1 14l1.1-3.3A4 4 0 0 1 7 8z" data-page-node-id="2t3jxlthHl55sFZIcpP2Ch" />
+      <path d="M7.5 11v2.5" data-page-node-id="GsHGehQPzVTUiQWFJEHmtv" /><path d="M6.25 12.25h2.5" data-page-node-id="taNqmhRqL8zK9e4uKwTbww" /><circle cx="16" cy="11.5" r="0.7" data-page-node-id="1gepDfMZlqkatfTGqMticb" /><circle cx="18" cy="13" r="0.7" data-page-node-id="zDxToN2NjdZp4wfvG3aMjN" />
+    </symbol>
+    <symbol id="icon-keyboard" viewBox="0 0 24 24" data-page-node-id="cefpjV0uBh0c5ohaX3kqmY">
+      <rect x="2.5" y="6" width="19" height="12" rx="2" data-page-node-id="OwW1fywnS1cJrVzqlUKZHA" />
+      <path d="M6 9.5h.01M9.5 9.5h.01M13 9.5h.01M16.5 9.5h.01M6 12.5h.01M9.5 12.5h.01M13 12.5h.01M16.5 12.5h.01M8 15h8" data-page-node-id="EC3w5Ndlpeu8r3wxZMndNB" />
+    </symbol>
+    <symbol id="icon-bolt" viewBox="0 0 24 24" data-page-node-id="bjpkeDO6g8nFprRFHdoLZ6"><path d="M13 2 4 14h6l-1 8 9-12h-6z" data-page-node-id="ncgl8ciDiS8mmTNM2PK7DB" /></symbol>
+    <symbol id="icon-trophy" viewBox="0 0 24 24" data-page-node-id="G7mQeRG7PnnbapkP0MFq3C">
+      <path d="M8 4h8v5a4 4 0 0 1-8 0z" data-page-node-id="Da2tFRZHNIRqfDoIRDaq51" /><path d="M8 6H5v2a3 3 0 0 0 3 3M16 6h3v2a3 3 0 0 1-3 3" data-page-node-id="xpjoHdRjCByCmtjPMAbETY" /><path d="M12 13v4M8.5 21h7M10 17h4l1 4H9z" data-page-node-id="zooTf4TJB8rsQzEUaBZcgu" />
+    </symbol>
+    <symbol id="icon-card" viewBox="0 0 24 24" data-page-node-id="TYy0tsmD78OhXp9uQ3AFYI">
+      <rect x="3" y="5" width="18" height="14" rx="2.5" data-page-node-id="2rsZxumgd1PViCo2I0sZLM" /><path d="M7 10h6M7 14h4" data-page-node-id="6DER2KaM9oIV7G4AXpurBW" /><path d="m15.5 9.5 1.8 1.8 3-3.2" data-page-node-id="BespKQtrIhr0jhZDYEEqqO" />
+    </symbol>
+  </svg>
+
+  <!-- Vue 挂载点：整站的页面结构都写在 #app 内部，便于课堂逐段讲解。 -->
+  <div id="app" v-cloak data-page-node-id="0b63GaPrWNDhj4u5EhCS4R">
+    <div class="app-shell" data-page-node-id="47fhdAlu0i0rLGMYI1LV56">
+
+      <!-- 左侧导航 -->
+      <aside class="sidebar" data-page-node-id="5IUPl84Yvl97pG04Zyuzpg">
+        <div class="brand" data-page-node-id="8iwYixmBawvYXYKlSyIGbZ">
+          <div class="brand-mark" aria-hidden="true" data-page-node-id="gEPCBw2tj2NstCJi8E0B2b">
+            <svg class="brand-icon" viewBox="0 0 24 24" data-page-node-id="FtTYyQEaO0lrd4mgNbbBEq">
+              <path class="cap-board" d="M12 3 2 8.4 12 13.8 22 8.4 12 3Z" data-page-node-id="BrJxbrp2qbmxiwEHz6hnxz" />
+              <path class="cap-base" d="M6 11.1v4.3c0 1.7 2.7 3.1 6 3.1s6-1.4 6-3.1v-4.3l-6 3.5-6-3.5Z" data-page-node-id="YHFvdiCwyjIqoKl0JSeAW8" />
+              <path class="cap-tassel" d="M21 10.2v3.8" data-page-node-id="FB8I8CIH49ABkmXXZvMECM" />
+              <circle class="cap-tassel-dot" cx="21" cy="14.8" r="1.5" data-page-node-id="12aAkbzvxAjOVeHiKUBtLP" />
+            </svg>
+          </div>
+          <div class="brand-text" data-page-node-id="ctezMQJqNJAILwdletA1R9">
+            <strong data-page-node-id="XEsooTAdb0pY6wigpg7BRr">校园四级备考助手</strong>
+            <span data-page-node-id="lFqy7PlCHtsBrXV8kdfGSR">CET-4 STUDY COMPANION</span>
+          </div>
+        </div>
+
+        <nav class="side-nav" aria-label="主导航" data-page-node-id="FpOQErkoBR2FguMLO1C9Sy">
+          <p class="nav-label" data-page-node-id="IHXWRKc1tt3df47ztULMdg">学习中心</p>
+          <button
+            v-for="item in navItems"
+            :key="item.id"
+            type="button"
+            class="nav-item"
+            :class="{ active: currentView === item.id }"
+            @click="navigate(item.id)" data-page-node-id="DEgGfE3dDY2XmAB0VafYNc"
+          >
+            <svg class="icon" data-page-node-id="xQyNSyKEDDzt2rQoNC8WZc"><use :href="'#icon-' + item.icon" data-page-node-id="eEA76j21FbpmqACyAsm2zx"></use></svg>
+            <span data-page-node-id="T2mtjyCPqtBSA2YQ61R6O6">{{ item.label }}</span>
+            <i v-if="currentView === item.id" class="nav-dot" data-page-node-id="FxAsOuOz7oqEQ6waSXsfA8"></i>
+          </button>
+        </nav>
+
+        <div class="sidebar-card" data-page-node-id="oHk4M9sHAbzXcMFWNgCw7H">
+          <svg class="icon" data-page-node-id="zVcAcWhiP51ydedlBgoVVA"><use href="#icon-target" data-page-node-id="L6bp420tagkujDtJPWOCWM"></use></svg>
+          <strong data-page-node-id="J1l6nj2vHSm9izzhnjmYCP">今日小目标</strong>
+          <p data-page-node-id="HXcve99wmC6mVu4Bg0OCQW">每天 20 分钟，词汇 + 模板 + 翻译，稳定推进。</p>
+          <div class="sidebar-progress" aria-hidden="true" data-page-node-id="yqd81OGBJprCVHUEibakxs"><i data-page-node-id="t0XROlyvdUZ2ADnRKHhQJv"></i></div>
+        </div>
+      </aside>
+
+      <!-- 右侧主内容区 -->
+      <main class="main-area" data-page-node-id="D1TOhCjasB0NajZLkFBhUo">
+        <header class="topbar" data-page-node-id="lGuX50KHsVMEA3NkhQDDji">
+          <div data-page-node-id="8JOb2xJihHswFg8s7AvUEJ">
+            <p class="eyebrow" data-page-node-id="rtBcUCHozDA0baecrawnm7">CET-4 STUDY SPACE</p>
+            <h1 data-page-node-id="qiT6VRineBIFNrsE9vkAR4">{{ currentMeta.title }}</h1>
+          </div>
+          <div class="topbar-actions" data-page-node-id="EJM9zs5EHJabuBzD1XgUi2">
+            <span class="date-pill" data-page-node-id="yULB27j8bBoMHtlZE4RUp2">{{ todayLabel }}</span>
+            <span class="status-pill" data-page-node-id="yxZASznIHQytI7JGVJEKAp"><span class="status-dot" data-page-node-id="Vt70fUGDfy8ANtOvjarBPg"></span>本地运行 · 无需后端</span>
+            <button type="button" class="ghost-btn" @click="navigate('home')" data-page-node-id="IQmHKdzrtO3GbFeNZ4tiUF">
+              返回首页
+              <svg class="icon icon-sm" data-page-node-id="nsASuy62z252Vj4P9rhb13"><use href="#icon-arrow-right" data-page-node-id="J3D37InAGWoxyRYmhwxomZ"></use></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="page-content" data-page-node-id="wGjF8lG4TXn4jzqba2fGxP">
+
+          <!-- ========== 首页 ========== -->
+          <section v-show="currentView === 'home'" class="view" data-page-node-id="K0optcDpFd4TTPJ1bhNbcA">
+            <div class="hero-card" data-page-node-id="jIAxeWfn9XOZYM4S5r7xmP">
+              <div class="hero-copy" data-page-node-id="MLDbDQBJLinpCExFcn9BCC">
+                <span class="hero-kicker" data-page-node-id="g0tMsA6vdx1Z6UqvZ1pEzk">面向本校学生 · 轻量化备考</span>
+                <h2 data-page-node-id="AcFBYGFv17ykXl1m2mLf9a">把四级备考，<br  data-page-node-id="7lg9aNMVy8tJ9Aw36266ew"/><span data-page-node-id="zrxqJjucenfZqg7SF6u4it">拆成每天的小任务。</span></h2>
+                <p data-page-node-id="N7lp8BYesCBu6susyqMcJZ">高频词汇、写作模板、翻译练习和随手笔记，一个页面全部搞定。无需注册，不依赖后端，打开就能开始复习。</p>
+                <div class="hero-actions" data-page-node-id="JMWbCKlhYT4CEjiirHG7TG">
+                  <button type="button" class="primary-btn" @click="navigate('vocabulary')" data-page-node-id="wPgiHMe6wS2lGZjB8RfXhw">
+                    开始背单词
+                    <svg class="icon icon-sm" data-page-node-id="grDZDmJNZECghbDQa04plk"><use href="#icon-arrow-right" data-page-node-id="YzXUfrwbqfmPB6XLgqMJ7D"></use></svg>
+                  </button>
+                  <button type="button" class="secondary-btn light" @click="navigate('writing')" data-page-node-id="8bMtManohoA69HDBnUI38c">查看作文模板</button>
+                </div>
+              </div>
+              <div class="hero-visual" aria-hidden="true" data-page-node-id="VAWtS6Oj1bR2XNbFql7Epf">
+                <div class="hero-orbit orbit-one" data-page-node-id="5VJK3gBkmkcQkUO5haRkvC"></div>
+                <div class="hero-orbit orbit-two" data-page-node-id="6gdqOBQKXyLU7oWWB9HeEy"></div>
+                <div class="float-card float-card-a" data-page-node-id="aE68Fg3a0IznFTFFrPJwHc">
+                  <span data-page-node-id="L9jDmqPorquiwEdHm5Rz89">今日目标</span>
+                  <strong data-page-node-id="6U3cFExTCvXAZGIT6fDFWW">20 个高频词</strong>
+                  <div class="mini-progress" data-page-node-id="UlAV55hTICChRDNKfEJQ1b"><i data-page-node-id="M9pr2bVCaDKuLsxAR5QoVM"></i></div>
+                </div>
+                <div class="float-card float-card-b" data-page-node-id="CZHvMsh0x21IwvmnwXB7DN">
+                  <span data-page-node-id="RuvWX8qEomhzl7jxx41V9g">写作场景</span>
+                  <strong data-page-node-id="p7p8ajdmWDZnWRQ4PNC0SQ">{{ writingTemplates.length }} 类模板</strong>
+                </div>
+                <div class="hero-quote" data-page-node-id="NZohxOx8VTZAazmJnPso1W">
+                  <span data-page-node-id="VSxlEq6P5PeQUCQ3sWmJ3e">DAILY FOCUS</span>
+                  <p data-page-node-id="5wAy8oe075b49RhR5Bc81G">先完成，再完美。</p>
+                </div>
+                <div class="hero-book" data-page-node-id="6gj7m7Gux2S7oW1zcsjTh3">
+                  <span data-page-node-id="E6P3NTEiBLhIBD39sFbKj5">CET</span>
+                  <strong data-page-node-id="QVKRPDBKUyAXI5Gt8FZZvd">4</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="stat-grid" data-page-node-id="GlBNmQwt5q0TPU27HvUqPC">
+              <article class="stat-card" v-for="stat in homeStats" :key="stat.label" data-page-node-id="f0nXQW9Zme1C8Df3T0ZPQH">
+                <span class="stat-icon" :class="stat.tone" data-page-node-id="wM828XIJZEGglITHm1QevD">
+                  <svg class="icon" data-page-node-id="LNFka8Jo5GTrDRXiVbSkCN"><use :href="'#icon-' + stat.icon" data-page-node-id="gezo2Ok6Fuqe3l1uz3vr2K"></use></svg>
+                </span>
+                <div class="stat-text" data-page-node-id="T6cqHC88D9HqkmbDm0kdC2">
+                  <strong data-page-node-id="287FsUFmKEFfKysTLtirof">{{ stat.value }}</strong>
+                  <span data-page-node-id="PFv2B0UToIyWATgFXM25xo">{{ stat.label }}</span>
+                  <em class="stat-hint" data-page-node-id="U2oA8WL0WC3XI8OPHaEatE">{{ stat.hint }}</em>
+                </div>
+              </article>
+            </div>
+
+            <div class="section-heading" data-page-node-id="KyThsMYCqHMXJ0qaX8JC1W">
+              <div data-page-node-id="f10yD0U4naAruWbLFG4Dqz">
+                <p class="section-eyebrow" data-page-node-id="m51qgekCYTLoom9tLmkSHE">LEARNING PATH</p>
+                <h3 data-page-node-id="mDtCQWifBBGGJLLqomV2Nx">四步开启今日复习</h3>
+                <p data-page-node-id="MEvMX3iCaLBwFWMM1SupMv">按需进入模块，不用安装任何软件。</p>
+              </div>
+            </div>
+            <div class="feature-grid" data-page-node-id="YyRoEhTXmOuvC4xU0L2A34">
+              <article class="feature-card" v-for="(item, index) in featureCards" :key="item.title" data-page-node-id="wTEu6sEBAeG4rXq5aSlvqF">
+                <span class="feature-index" data-page-node-id="4CCQhwoBeGT1o7bZkTgVUC">{{ String(index + 1).padStart(2, '0') }}</span>
+                <span class="feature-icon" :class="item.tone" data-page-node-id="OSE2loImdptE3T8ymnreAN">
+                  <svg class="icon" data-page-node-id="zHUUaXdKxaaJUT1aZcZjJE"><use :href="'#icon-' + item.icon" data-page-node-id="7xeaN9DO56CAAp7CDR2cg7"></use></svg>
+                </span>
+                <h4 data-page-node-id="m3pyc8Zwdm9GjYU2jHn97V">{{ item.title }}</h4>
+                <p data-page-node-id="0WCNug0MsXpl76QrrFeGlC">{{ item.desc }}</p>
+                <button type="button" class="text-btn" @click="navigate(item.target)" data-page-node-id="T9YBPwFjwcuGadlWvLD3K3">
+                  进入模块
+                  <svg class="icon icon-sm" data-page-node-id="wrabZmGGVDpfGUEZ8MASyj"><use href="#icon-arrow-right" data-page-node-id="GZH9SkfcpArWJI8kUzam7o"></use></svg>
+                </button>
+              </article>
+            </div>
+
+            <div class="tip-panel" data-page-node-id="jb9ejiCnrL8YEfRQqSD18a">
+              <div class="tip-head" data-page-node-id="sBrJx5wxM50841F30PRLYE">
+                <span class="tip-icon" data-page-node-id="gcil4BQgWFlxV4kCYvVDkm"><svg class="icon" data-page-node-id="w8iGBxZz9lpbNjFCst51Zv"><use href="#icon-sparkles" data-page-node-id="kyXLlBez2NcoZnniZbXGaj"></use></svg></span>
+                <h3 data-page-node-id="Wd0tOLtpDqfft0KFWUOEb7">建议的 20 分钟复习流程</h3>
+              </div>
+              <ol data-page-node-id="SXTIi0fBzgMXFntshmr63o">
+                <li data-page-node-id="LYXKPBBesBDiejqopYGaju"><strong data-page-node-id="INFvKyw8P2pfKu8h2lcxx1">5 分钟</strong>：快速浏览 10 个高频词，先只看英文回忆释义。</li>
+                <li data-page-node-id="w8e5MVBu6Coy0LwQuuD8Pp"><strong data-page-node-id="T169PfTega572CzBmSzwNV">7 分钟</strong>：套用 1 个作文模板，替换主题词写出开头段。</li>
+                <li data-page-node-id="mKjtVIG8XzZ4fvQCDU08Gw"><strong data-page-node-id="fctN2yC21JpN1PbfDAMD6p">5 分钟</strong>：完成 1 道翻译题，写完再对照参考答案。</li>
+                <li data-page-node-id="aYEyqpQxQwL8TIW9DGfe9T"><strong data-page-node-id="9FLp0PbJDBZBjzeNkUThRE">3 分钟</strong>：把易错点记进笔记，考前集中回看。</li>
+              </ol>
+            </div>
+          </section>
+
+          <!-- ========== 词汇背诵页 ========== -->
+          <section v-show="currentView === 'vocabulary'" class="view" data-page-node-id="73XvoHATf5uvEAtYGSGsGx">
+            <div class="view-toolbar" data-page-node-id="iURpM1vC6HZzwXZkY3qhgc">
+              <div class="search-box" data-page-node-id="46An5BE5YspfD6g3hgbHlY">
+                <svg class="icon" data-page-node-id="EJswAMN4pYnEz3pQM5lXUG"><use href="#icon-search" data-page-node-id="zfrn8CKYvKmDBI9H0S7xUB"></use></svg>
+                <input v-model.trim="wordSearch" type="search" placeholder="搜索单词或中文释义" aria-label="搜索单词" data-page-node-id="sl8Tyku5TcW61vm0Z1jPWY" />
+              </div>
+              <div class="filter-group" role="group" aria-label="词汇分类筛选" data-page-node-id="asTItNNf7rHh3cYBnBSBH4">
+                <button type="button" v-for="category in wordCategories" :key="category"
+                  :class="['filter-btn', { active: wordCategory === category }]"
+                  @click="wordCategory = category" data-page-node-id="wFpxlf70hnVcLTEPx7mBaR">
+                  {{ category }}
+                </button>
+              </div>
+              <button type="button" class="primary-btn compact" @click="toggleAllMeanings" data-page-node-id="bHMWB16aw1ue5MiUxpKAlf">
+                <svg class="icon icon-sm" data-page-node-id="J3g4gB7PPIapNXMfEHZWdr"><use href="#icon-refresh" data-page-node-id="6lgCMTyJNqqbC41qktrgj4"></use></svg>
+                {{ showAllMeanings ? '隐藏全部释义' : '显示全部释义' }}
+              </button>
+            </div>
+
+            <p class="result-line" data-page-node-id="K4rSYptAAvjeCfA5WyhCWG">
+              共 {{ filteredWords.length }} 个单词 · 点击卡片内按钮可单独切换释义
+            </p>
+
+            <div class="word-grid" data-page-node-id="BsxkolCFqf1qG5RSyz2h7i">
+              <article class="word-card" v-for="word in filteredWords" :key="word.word" data-page-node-id="jUl8xvel3VpS4knM9IGFcu">
+                <div class="word-card-head" data-page-node-id="9tA4STNYV5xBlRdiwusfKB">
+                  <div data-page-node-id="tYWaF7MR6VcMmsI1qNCtDA">
+                    <h3 data-page-node-id="NDazDhkVEFb6sZZnOQZGo3">{{ word.word }}</h3>
+                    <span class="phonetic" data-page-node-id="znAXf4xXAye2ZQqnwiuBdS">{{ word.phonetic }}</span>
+                  </div>
+                  <span class="word-pos" data-page-node-id="VmQglbKBlXX9JB9LNQ22wz">{{ word.pos }}</span>
+                </div>
+                <div class="meaning-area" :class="{ revealed: isWordRevealed(word.word) }" data-page-node-id="qxJzl6oSzKbmOBBi6bwht9">
+                  <p v-if="isWordRevealed(word.word)" data-page-node-id="i7zu6ZvboCMHNxlLZnXLF6">{{ word.meaning }}</p>
+                  <p v-else class="meaning-hidden" data-page-node-id="4pZiqORf4o7N0h9dVbEoh3">释义已隐藏，点击下方按钮查看</p>
+                </div>
+                <div class="example-box" v-if="isWordRevealed(word.word)" data-page-node-id="ahLQYcXZt8XDgwBX3PtC9l">
+                  <p data-page-node-id="W219bunozG5MBkvDCJRtaA">{{ word.example }}</p>
+                  <span data-page-node-id="udFDqBF7KujJbEDWVi9Ris">{{ word.exampleCn }}</span>
+                </div>
+                <div class="word-actions" data-page-node-id="uKK8K1o2EsMnJzvdC5wCtc">
+                  <button type="button" class="mini-btn" @click="toggleWordMeaning(word.word)" data-page-node-id="FM4vKHPR0BecYbH1gsR6pW">
+                    {{ isWordRevealed(word.word) ? '隐藏释义' : '显示释义' }}
+                  </button>
+                  <span class="word-category" data-page-node-id="nrDRXMxjVuzuxfc0Uti044">{{ word.category }}</span>
+                </div>
+              </article>
+            </div>
+
+            <div v-if="filteredWords.length === 0" class="empty-state" data-page-node-id="dvAVgsZp1KmzMDfCCGakHi">
+              <svg class="icon big-icon" data-page-node-id="r9d0GBe8uUoGrNHl5M04rI"><use href="#icon-search" data-page-node-id="BPuGs0hZyQ1fHYGJK8HZ7g"></use></svg>
+              <h3 data-page-node-id="mYnGEniPyOXiMYlzQnXEaw">没有找到相关单词</h3>
+              <p data-page-node-id="DBLphj1EjKEJGcxhftrgmo">换个关键词或分类试试看。</p>
+            </div>
+          </section>
+
+          <!-- ========== 单词对对碰游戏页 ========== -->
+          <section v-show="currentView === 'match'" class="view" data-page-node-id="FkV9my9DzrsQgJUkqhBfgT">
+            <div class="match-layout" data-page-node-id="tLMU0YnmzUmHW8LvcNHxp0">
+              <!-- 左侧：玩法说明与实时成绩 -->
+              <aside class="match-side" data-page-node-id="W4XiDTbVU4U1HyTjWNOPQw">
+                <div class="match-intro-card" data-page-node-id="FGXmqk0HySn6HzUaAOKEsi">
+                  <span class="section-eyebrow" data-page-node-id="b9tv0rrXw16mHun9X0cENo">WORD MATCH GAME</span>
+                  <h2 data-page-node-id="zhA5hh7H2pfYKpB2qj4yaY">翻牌配对，<br  data-page-node-id="Z9khfUmY3PFuAZveakyWO2"/>把释义记牢。</h2>
+                  <p data-page-node-id="yVGrBhG3l1honjomxsPnvj">每次翻开两张卡片，找出英文单词与对应的中文释义。全部配对成功即可通关。</p>
+                  <button type="button" class="primary-btn" @click="startMatchGame" data-page-node-id="kFwJU2SYsfHhYQmQMJraIz">
+                    <svg class="icon icon-sm" data-page-node-id="4EEp6V909y4jclCoAEiRql"><use href="#icon-refresh" data-page-node-id="F4v5OCnvk8TkGnzOmCbHas"></use></svg>
+                    重新开局
+                  </button>
+                </div>
+
+                <div class="match-stats-card" data-page-node-id="OqD14dNODbUr7jFmswLsgA">
+                  <div class="match-stat" data-page-node-id="ffiXAcVYBKLgvjDHZvLNyl">
+                    <span data-page-node-id="tHCAGgWMkgVNBUTKGO91WI">用时</span>
+                    <strong data-page-node-id="DGsxNIo8jhJ5WONIiFDHR4">{{ formattedMatchTime }}</strong>
+                  </div>
+                  <div class="match-stat" data-page-node-id="eyrtAmGtYcX526icxV4JpD">
+                    <span data-page-node-id="VQjD7aU9DTEgZWgYUn1xEC">尝试次数</span>
+                    <strong data-page-node-id="ZvL2PXbspfL7O7gcxDzckL">{{ matchAttempts }}</strong>
+                  </div>
+                  <div class="match-stat" data-page-node-id="8FuHp2SiiAXkoYysGx4JLk">
+                    <span data-page-node-id="cmH7A2OUATPJBCDikeyILA">准确率</span>
+                    <strong data-page-node-id="PpAm7NnUSXzYJlobGVtCnq">{{ matchAccuracy }}%</strong>
+                  </div>
+                </div>
+
+                <div class="match-progress-card" data-page-node-id="9ARXpEnZaEygF1tThqjG2s">
+                  <div class="match-progress-head" data-page-node-id="DVdUJn98rBmJaV4WYwUckA">
+                    <span data-page-node-id="KI8CWgjzWAotYgxNMqBEzX">配对进度</span>
+                    <strong data-page-node-id="7mZsAGLxGMcnW0RcAxxfkL">{{ matchMatchedCount }} / {{ matchTotalPairs }}</strong>
+                  </div>
+                  <div class="progress-track" data-page-node-id="c6KpGFMNDP3jKaUmwQGOil"><i :style="{ width: matchProgress + '%' }" data-page-node-id="QEZ9G4ZknX4xAHTfECnnZy"></i></div>
+                </div>
+
+                <transition name="pop" data-page-node-id="GjoI6IIL630vH5YKheLRns">
+                  <div v-if="matchFinished" class="match-win-card" data-page-node-id="V6HAPVEizhnArUtww9Bll9">
+                    <svg class="icon" data-page-node-id="ypybrgF3ZuV377l6tFxtsK"><use href="#icon-trophy" data-page-node-id="cV7m3NgbU4qT1gHbYkVO10"></use></svg>
+                    <strong data-page-node-id="KEUjX0sr3w5SryALQBDXQ2">恭喜通关！</strong>
+                    <p data-page-node-id="C3EIBOZUjpSdFyXyDk0tm2">用时 {{ formattedMatchTime }}，共尝试 {{ matchAttempts }} 次。</p>
+                  </div>
+                </transition>
+              </aside>
+
+              <!-- 右侧：翻牌卡片网格 -->
+              <div class="match-board" data-page-node-id="rzAF0T9zCOwm6xFmmP4DJU">
+                <div class="match-board-head" data-page-node-id="1fIm9jsDzMpl3GCGDqXGL6">
+                  <div data-page-node-id="rBH0df3adeb3TTdsQvLdYE">
+                    <h3 data-page-node-id="03ZKLGrYXOeHomb6tgWF7Z">找出配对的单词与释义</h3>
+                    <p data-page-node-id="cZh6kYC3UZiNzz9E8LRWEB">点击卡片翻开，配对成功会自动消除</p>
+                  </div>
+                  <span class="match-badge" data-page-node-id="1N26MEERcZHtVUYys4Z4wo">
+                    <svg class="icon icon-sm" data-page-node-id="hIfkpFEt7LOnF0da9VGBSJ"><use href="#icon-game" data-page-node-id="f9cJlHrrE40B9hbgPOktB7"></use></svg>
+                    {{ matchTotalPairs }} 对
+                  </span>
+                </div>
+
+                <div class="match-grid" data-page-node-id="XejkBYM9KiSy03FGG9GpQ3">
+                  <button
+                    type="button"
+                    v-for="(card, index) in matchCards"
+                    :key="card.key"
+                    class="match-card"
+                    :class="{ flipped: card.flipped || card.matched, matched: card.matched }"
+                    :disabled="card.matched"
+                    @click="flipMatchCard(index)"
+                    :aria-label="card.flipped ? card.text : '未翻开的卡片'" data-page-node-id="te235CKNlEPA4FpPygAWGz"
+                  >
+                    <span class="match-card-inner" data-page-node-id="pFhGVvj5MPyqDtDHApM9VH">
+                      <span class="match-face match-back" data-page-node-id="4xciY3zfCjuphZQL6brbWA">
+                        <svg class="icon" data-page-node-id="3DczyzQ99HULT7WgWBQHWX"><use href="#icon-sparkles" data-page-node-id="JGdWrczLvF3EWGNAxoBNxk"></use></svg>
+                        <em data-page-node-id="a55YqDIPxBAWDWeXmphv2W">?</em>
+                      </span>
+                      <span class="match-face match-front" :class="'front-' + card.type" data-page-node-id="3ZNG2dsfwKAKVkmfd94Zg7">
+                        <small data-page-node-id="Db6RPLynVTtrQ9TICLSxPM">{{ card.type === 'en' ? 'ENGLISH' : '中文释义' }}</small>
+                        <strong data-page-node-id="ZAitGtTMmlQBhC6KsMX13l">{{ card.text }}</strong>
+                      </span>
+                    </span>
+                  </button>
+                </div>
+
+                <p class="match-tip" data-page-node-id="8tSHy81q4lU3ubHrA9emX6">
+                  <svg class="icon icon-sm" data-page-node-id="Me4cQTEAuyk5Ho7EBGVZcH"><use href="#icon-light" data-page-node-id="TAKc2qB82wqgXEBtQ33vdq"></use></svg>
+                  小提示：先记住大写开头的英文卡，再去对应区域找中文释义，速度会更快。
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- ========== 单词默写练习页 ========== -->
+          <section v-show="currentView === 'dictation'" class="view" data-page-node-id="jYpeW1wOojHDXTtU0yxjoS">
+            <div class="dictation-layout" data-page-node-id="y8gfupFkqrO6d8nOzKbq0z">
+              <!-- 左侧：答题主区 -->
+              <section class="dictation-main" data-page-node-id="PYqTJos5DCjftWZZZu8VzU">
+                <div class="dictation-setup" data-page-node-id="C28Kr9DBj6lGrWCCWnflw7">
+                  <div class="setup-block" data-page-node-id="oZ9pFzHAn5bxaxQSXUcz7U">
+                    <span class="setup-label" data-page-node-id="IN6upfOFccLIBp9iBXW4L0">默写方向</span>
+                    <div class="segmented" role="group" aria-label="默写方向" data-page-node-id="44KI4hMoHYIRyFlbYlAzvf">
+                      <button type="button" :class="{ active: dictationMode === 'en2cn' }"
+                        @click="setDictationMode('en2cn')" data-page-node-id="iadLSDyLhOMHvyK3gGJF0s">看英文 · 写中文</button>
+                      <button type="button" :class="{ active: dictationMode === 'cn2en' }"
+                        @click="setDictationMode('cn2en')" data-page-node-id="4TiHWSakPTG0A7uYAbtTTE">看中文 · 写英文</button>
+                    </div>
+                  </div>
+                  <div class="setup-block" data-page-node-id="nIM3QY4aJ9GS3OpOMVXKJJ">
+                    <span class="setup-label" data-page-node-id="UipMskeUrPO92CY9CVsKqO">本轮题量</span>
+                    <div class="segmented" role="group" aria-label="本轮题量" data-page-node-id="obb00b3ZKTVtUMRH7AAFKN">
+                      <button type="button" v-for="size in [5, 8, 10]" :key="size"
+                        :class="{ active: dictationSize === size }"
+                        @click="setDictationSize(size)" data-page-node-id="q7TH8w0WvadYQAlC4wKCxC">{{ size }} 题</button>
+                    </div>
+                  </div>
+                  <button type="button" class="mini-btn" @click="startDictation" data-page-node-id="fA7sPYXjLX4ryhqAuS3Tac">
+                    <svg class="icon icon-sm" data-page-node-id="7zVdSC2ahIn9tAL6u4804X"><use href="#icon-refresh" data-page-node-id="msIEesYLKFQbCgT5MSU0Yu"></use></svg>
+                    换一批
+                  </button>
+                </div>
+
+                <!-- 答题进行中 -->
+                <template v-if="dictationCurrentWord && !dictationFinished" data-page-node-id="ts14l1UwkuWwZJfHrCrGq6">
+                  <div class="dictation-card" data-page-node-id="NKvw643ZSOfmjMMIiQYRBs">
+                    <div class="dictation-card-head" data-page-node-id="JtZhVy0d9fnUIGoS0ygFiU">
+                      <span class="question-index" data-page-node-id="M9IF9DdbahltZGfH1i8X21">
+                        第 {{ dictationIndex + 1 }} / {{ dictationQueue.length }} 题
+                      </span>
+                      <span class="question-mode" data-page-node-id="MuFVjeB9CfpUmBTiTSDX0b">
+                        {{ dictationMode === 'en2cn' ? '英译中' : '中译英' }}
+                      </span>
+                    </div>
+
+                    <div class="prompt-box" data-page-node-id="Yf6SApggmSGol0zvqgQ2vE">
+                      <span class="prompt-label" data-page-node-id="fFOBX1fBBd5Hd3ZpINNGOR">
+                        {{ dictationMode === 'en2cn' ? '请根据英文写出中文释义' : '请根据中文写出英文单词' }}
+                      </span>
+                      <h2 data-page-node-id="sMxvOzPI9knqTY3Wgp6Iv4">{{ dictationMode === 'en2cn' ? dictationCurrentWord.word : dictationCurrentWord.meaning }}</h2>
+                      <span v-if="dictationMode === 'en2cn'" class="prompt-phonetic" data-page-node-id="Mu5kBH5cH7cELYFSV7xA4W">
+                        {{ dictationCurrentWord.phonetic }} · {{ dictationCurrentWord.pos }}
+                      </span>
+                    </div>
+
+                    <div class="answer-box" data-page-node-id="qQHMvLeR92faAoDgb3siQ8">
+                      <label class="field-label" for="dictation-input" data-page-node-id="0dBtnggK0EsDWUlMUwxtxp">你的答案</label>
+                      <input
+                        id="dictation-input"
+                        v-model.trim="dictationInput"
+                        class="text-input dictation-input"
+                        type="text"
+                        :disabled="!!dictationCurrentResult"
+                        placeholder="在此输入答案，按回车提交"
+                        @keyup.enter="submitDictation" data-page-node-id="4C3lkr2HzdTC6ggHfgSKrd"
+                      />
+                      <div class="answer-actions" data-page-node-id="RUXV2zKWL3wrFJwgn3NZkZ">
+                        <button type="button" class="primary-btn" :disabled="!!dictationCurrentResult"
+                          @click="submitDictation" data-page-node-id="SE4NFqRplHFlMgeCAL5BHH">
+                          <svg class="icon icon-sm" data-page-node-id="hQFFqoSiGQUnmNSEcSWOoo"><use href="#icon-check" data-page-node-id="NY4buWadWzAJQrEj5153Uc"></use></svg>
+                          提交答案
+                        </button>
+                        <button type="button" class="secondary-btn" :disabled="!!dictationCurrentResult"
+                          @click="skipDictation" data-page-node-id="Hn2lNknG8UvDKmxvYLchRs">跳过这题</button>
+                      </div>
+                    </div>
+
+                    <!-- 提交后的即时反馈 -->
+                    <transition name="pop" data-page-node-id="I1NQsCMmmht12sPtKVkIuw">
+                      <div v-if="dictationCurrentResult" class="feedback-box"
+                        :class="dictationCurrentResult.correct ? 'is-correct' : 'is-wrong'" data-page-node-id="LODnIHml5uoDsj5Z9TIUAL">
+                        <div class="feedback-head" data-page-node-id="yoxyq9pWB4dxSlAGO9YRcc">
+                          <svg class="icon icon-sm" data-page-node-id="FQwT8tbDA2Nhm6a9w7oZFs">
+                            <use :href="dictationCurrentResult.correct ? '#icon-check' : '#icon-refresh'" data-page-node-id="JuiPx3Fk9Sa0UbbS3tbRuD"></use>
+                          </svg>
+                          <strong data-page-node-id="219aKTSH638xTqEOMcY0NF">
+                            {{ dictationCurrentResult.skipped ? '本题已跳过' : (dictationCurrentResult.correct ? '回答正确' : '回答错误') }}
+                          </strong>
+                        </div>
+                        <p class="feedback-line" data-page-node-id="2afSFZmIHEudGZl4A9JHNi"><span data-page-node-id="GJbiO7oJHCIVuT1qLsBIR0">正确答案</span>{{ dictationAnswer }}</p>
+                        <p v-if="dictationCurrentResult.userAnswer" class="feedback-line" data-page-node-id="twML4S0FHCZoMlImCn62sy">
+                          <span data-page-node-id="WUCkUvXv91NRhUACEtYX4w">你的答案</span>{{ dictationCurrentResult.userAnswer }}
+                        </p>
+                        <div class="feedback-example" data-page-node-id="NTZoS3WZn3QccRFVQRVuFb">
+                          <p data-page-node-id="rdRHxJAfEPvKAKU5IvduqY">{{ dictationCurrentWord.example }}</p>
+                          <span data-page-node-id="kAH6o7sIBSvqWJgzfeQTab">{{ dictationCurrentWord.exampleCn }}</span>
+                        </div>
+                      </div>
+                    </transition>
+
+                    <div class="dictation-nav" data-page-node-id="YkNrBIxNBwFi9kmgTirr3E">
+                      <button type="button" class="secondary-btn" :disabled="dictationIndex === 0"
+                        @click="prevDictation" data-page-node-id="EzevxTLlulB33r2kuryrMt">上一题</button>
+                      <button type="button" class="primary-btn" :disabled="dictationIndex data-page-node-id="owcM5MtEjQUl3cWCeHewub" >= dictationQueue.length - 1"
+                        @click="nextDictation">下一题</button>
+                    </div>
+                  </div>
+                </template>
+
+                <!-- 本轮完成成绩单 -->
+                <div v-else class="dictation-finish" data-page-node-id="9bKiyIR083AgSrxjXcrgpO">
+                  <div class="finish-icon" data-page-node-id="sEH3SmfCs5xAuIiND3tqDR"><svg class="icon" data-page-node-id="LDa6wBKRF3NeJFgxGgMdPs"><use href="#icon-trophy" data-page-node-id="W9owO2H1YNaSC9UGgDggpG"></use></svg></div>
+                  <h2 data-page-node-id="ySSXsVaEkaCXlsNqRUp86v">本轮默写完成！</h2>
+                  <p data-page-node-id="b6aMGm8H2oxwedf1biZslB">共 {{ dictationAnsweredCount }} 题，答对 {{ dictationCorrectCount }} 题，正确率 {{ dictationAccuracy }}%。</p>
+                  <div v-if="dictationCorrectCount < dictationAnsweredCount" class="finish-review" data-page-node-id="i0vJnv3zsEjJjhPKDk3463">
+                    <h3 data-page-node-id="r3pCMm5uUEFLjKbfu50yqT">这些单词还需要加强</h3>
+                    <div class="finish-word" v-for="(item, index) in dictationResults.filter(r = data-page-node-id="B2UHKW368wxGcwRU44c6nL"> !r.correct)" :key="index">
+                      <strong data-page-node-id="S47RbqqaJuHDDG9X8zSgtH">{{ item.word }}</strong>
+                      <span data-page-node-id="5ld6efq8sc6GusHLcZGwFG">{{ item.answer }}</span>
+                    </div>
+                  </div>
+                  <button type="button" class="primary-btn" @click="startDictation" data-page-node-id="7W3jwmrYeM4TSEFI3JXsqC">
+                    <svg class="icon icon-sm" data-page-node-id="JlxGB1CwW3w7idWFCSbVz7"><use href="#icon-refresh" data-page-node-id="mCVYBv78lG7xhmNOaBe0yu"></use></svg>
+                    再来一轮
+                  </button>
+                </div>
+              </section>
+
+              <!-- 右侧：成绩与答题记录 -->
+              <aside class="dictation-side" data-page-node-id="BrMH9wDsShIQkYJb1StmsT">
+                <div class="dictation-score-card" data-page-node-id="NUrMv4MMJnkGafF8UWEbbH">
+                  <span class="score-label" data-page-node-id="OJlLoIUyVTx0SMlObMCY35">本轮正确率</span>
+                  <strong class="score-value" data-page-node-id="Ave25TMvKV02A58fuFSVxz">{{ dictationAccuracy }}%</strong>
+                  <div class="progress-track" data-page-node-id="6xZerWGzJoNL4f4wkfhAaX"><i :style="{ width: dictationAccuracy + '%' }" data-page-node-id="hturfD8PDobGxgh5RvSAzt"></i></div>
+                  <p data-page-node-id="uZ5EQvE1UI5kZBZHytpNOA">{{ dictationCorrectCount }} / {{ dictationAnsweredCount }} 题答对</p>
+                </div>
+
+                <div class="dictation-review-card" data-page-node-id="12F0JVxZtkxGTFMHRf8SD1">
+                  <h3 data-page-node-id="cZU4XVWAJYfqmP8Tpp4pAl">答题记录</h3>
+                  <p class="review-hint" data-page-node-id="KqshFtdSsYXYq5iRapGCcO">点击题号回看对应题目</p>
+                  <div class="review-list" data-page-node-id="WQSbLq0VuBmOQ2e9iHl3b7">
+                    <button type="button" class="review-item"
+                      v-for="(item, index) in dictationResults" :key="index"
+                      :class="item.correct ? 'is-ok' : 'is-no'"
+                      :disabled="dictationFinished"
+                      @click="dictationIndex = index" data-page-node-id="zQBkVH6oVenKYThnSA8F8P">
+                      <span class="review-num" data-page-node-id="tAARYqmgYEawrSGqdRidut">{{ index + 1 }}</span>
+                      <span class="review-word" data-page-node-id="siXis6OIlUCo0zE5pgrfz0">{{ item.word }}</span>
+                      <svg class="icon icon-sm" data-page-node-id="G9MfgIOgRprwZsXPb1UJyH">
+                        <use :href="item.correct ? '#icon-check' : '#icon-refresh'" data-page-node-id="gL1hlnqBVCxy7SVP9kUQGV"></use>
+                      </svg>
+                    </button>
+                    <p v-if="dictationResults.length === 0" class="review-empty" data-page-node-id="rcFcSexXUG3DABDBbVNtCV">还没有作答记录</p>
+                  </div>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- ========== 作文模板页 ========== -->
+          <section v-show="currentView === 'writing'" class="view" data-page-node-id="F21tdIOf0jSM58krffVqRH">
+            <div class="notice-bar" data-page-node-id="glZlPhd1MM1NXFOdSauajh">
+              <svg class="icon" data-page-node-id="QNWSDhsvWZJOjUaZjGaHKL"><use href="#icon-sparkles" data-page-node-id="NISZrUpiMgU2Ul6itBspKY"></use></svg>
+              <span data-page-node-id="kS6XIfb49ZYQwcBSXqfQa8">将模板中的「...」替换为作文主题即可使用，建议先背熟框架再练习扩写。</span>
+            </div>
+            <div class="template-grid" data-page-node-id="kRAeucHzC5H430ALv0cUoS">
+              <article class="template-card" v-for="(item, index) in writingTemplates" :key="item.id" data-page-node-id="cxd4GUqHMOLrnN4KnsY0yK">
+                <div class="template-top" data-page-node-id="HJ5ZljpEITqqwjWIXRLRFK">
+                  <span class="template-index" data-page-node-id="KAXhgWkPUwOrCvsP8uZkaw">{{ String(index + 1).padStart(2, '0') }}</span>
+                  <span class="template-tag" data-page-node-id="vElwTShZ94v9I853BAwd2E">{{ item.tag }}</span>
+                </div>
+                <h3 data-page-node-id="C4pjS2oHo71oVGLyRe6MoM">{{ item.title }}</h3>
+                <p class="template-scene" data-page-node-id="iYY4nyFkAkl3yXQAFl3ACM">适用场景：{{ item.scene }}</p>
+                <div class="template-outline" data-page-node-id="onScATHlNcyOpiksFRG0JA">
+                  <span v-for="(point, pIndex) in item.outline" :key="pIndex" data-page-node-id="v33c3qkPaYwpwx7HcRF6ru">{{ point }}</span>
+                </div>
+                <pre class="template-body" data-page-node-id="GD1T4zqxqLbFUa0gxmAn5i">{{ item.content }}</pre>
+                <button type="button" class="primary-btn full" @click="copyText(item.content)" data-page-node-id="TmJhAj4vzzHFbkUeK0q6mk">
+                  <svg class="icon icon-sm" data-page-node-id="hPs57FshuDFb2d8FUdcdXV"><use href="#icon-copy" data-page-node-id="BPbHK5Aty7J1Y0KNElWWV4"></use></svg>
+                  复制模板
+                </button>
+              </article>
+            </div>
+          </section>
+
+          <!-- ========== 翻译练习页 ========== -->
+          <section v-show="currentView === 'translation'" class="view" data-page-node-id="Fg0I7xrzZfB93EzSl4FC2Y">
+            <div class="practice-layout" data-page-node-id="J1TYiGnxb3PsuJCo0Cf7yn">
+              <div class="practice-main" data-page-node-id="T8jiDgM3BiBxtyda7BFFPY">
+                <article class="practice-card" data-page-node-id="JfC2i4gF8uh620BYl47uEs">
+                  <div class="practice-meta" data-page-node-id="twS3Gf7oJvJitKL7dsFzbR">
+                    <span data-page-node-id="wUn4WsTIJ6spVvfwCfhpRj">第 {{ currentTranslationIndex + 1 }} / {{ translationExercises.length }} 题</span>
+                    <span class="difficulty" data-page-node-id="rKwK3SBccTm3A7E5HF5763">{{ currentExercise.level }}</span>
+                  </div>
+                  <h3 class="chinese-sentence" data-page-node-id="CINn2rr9XMzZsDtlX0Ax5x">{{ currentExercise.chinese }}</h3>
+
+                  <label class="field-label" :for="'answer-' + currentExercise.id" data-page-node-id="DakZpmMEHtUM3hFINpFBeR">我的翻译</label>
+                  <textarea :id="'answer-' + currentExercise.id" class="answer-area" rows="5"
+                    :value="translationDrafts[currentExercise.id] || ''"
+                    @input="updateTranslationDraft(currentExercise.id, $event)"
+                    placeholder="先自己写一遍，再对照参考译文……"></textarea>
+
+                  <div class="practice-actions" data-page-node-id="bZtkrR33RMgUWQCfRK4n32">
+                    <button type="button" class="secondary-btn" @click="toggleReference(currentExercise.id)" data-page-node-id="EKmFKpLwR31uCCDZjh6Ceh">
+                      {{ isReferenceVisible(currentExercise.id) ? '收起参考答案' : '查看参考答案' }}
+                    </button>
+                    <div class="pager" data-page-node-id="EsiBBAGnDCgFvjyQtrsS4I">
+                      <button type="button" class="pager-btn" :disabled="currentTranslationIndex === 0" @click="prevExercise" data-page-node-id="j5zVnU4lLajfFQSsDvvS9b">
+                        <svg class="icon icon-sm" data-page-node-id="5BcMYj07EYQR3FqPe6eh2z"><use href="#icon-arrow-left" data-page-node-id="ok6haQRGmt3uQPleekym74"></use></svg>
+                        上一题
+                      </button>
+                      <button type="button" class="pager-btn"
+                        :disabled="currentTranslationIndex === translationExercises.length - 1"
+                        @click="nextExercise" data-page-node-id="ytre6DajTWPHyLvShlpJFB">
+                        下一题
+                        <svg class="icon icon-sm" data-page-node-id="XGeJ9Uk0RHCFKAu8QIMevB"><use href="#icon-arrow-right" data-page-node-id="yDWNr6yu5zFzo1oktK4rXW"></use></svg>
+                      </button>
+                    </div>
+                  </div>
+
+                  <div v-if="isReferenceVisible(currentExercise.id)" class="reference-panel" data-page-node-id="7DiE124TexyhtlDDg1TU9G">
+                    <div class="reference-head" data-page-node-id="M68ATkuzt7vQUc7Dh9xVZe">
+                      <svg class="icon" data-page-node-id="YqDDK8KYralnEfbEqI0owA"><use href="#icon-check" data-page-node-id="b2qrA3EGazjRpVl5DcoqqW"></use></svg>
+                      <strong data-page-node-id="lXf6DSEiYuZgo8FRcE5fMo">参考译文</strong>
+                    </div>
+                    <p data-page-node-id="4vgVLGuA16yfZ0PpxiEHQu">{{ currentExercise.english }}</p>
+                    <div class="key-points" data-page-node-id="LypDnuVdKVu3ljXjbi79dK">
+                      <span v-for="(point, pIndex) in currentExercise.points" :key="pIndex" data-page-node-id="5I9BJaZlfhnIr76Q2ZK2dU">{{ point }}</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <aside class="practice-side" data-page-node-id="q4AnMoMZsxHvnhyFPE3rgH">
+                <div class="side-panel" data-page-node-id="AfAC9IuaxFy3p65QhH0DU9">
+                  <h3 data-page-node-id="2HG0c95WgJwUIrTf0aner5">练习建议</h3>
+                  <p data-page-node-id="AQJlB3H4wA8LOmSqZ3yOy0">先独立翻译，再打开参考答案，重点观察句式和固定搭配。</p>
+                  <ul data-page-node-id="BGafYxgfQebHsCdSG2JW0v">
+                    <li data-page-node-id="toi1qVpVnM0heXaxAYC7UZ">长句先找主干，再处理修饰成分。</li>
+                    <li data-page-node-id="1Jb4c5WHsP5DlPUhavLiCf">多用 "There be"、定语从句和非谓语结构。</li>
+                    <li data-page-node-id="cW09v8u30LWPzJJYseitIR">把好用的表达记进笔记，形成自己的语料库。</li>
+                  </ul>
+                </div>
+                <div class="side-panel accent-panel" data-page-node-id="e2ICVElSNmZDdykS8emHXk">
+                  <h3 data-page-node-id="xvqGQaP5m1aESEEE8DT5Jr">答题顺序</h3>
+                  <div class="step-line" data-page-node-id="ShhYsbtGua2BZJHVanQuJy"><span data-page-node-id="eXvzfHl5cIS8hIAjPcjq0b">1</span>通读中文，确定时态和语态</div>
+                  <div class="step-line" data-page-node-id="mgERgC8CCztx0Kuf7gTswe"><span data-page-node-id="0rGiBa86NIGxBTTuZcyfHm">2</span>写出核心主谓宾结构</div>
+                  <div class="step-line" data-page-node-id="HfSGseYqDjDTRPUUMYb8KZ"><span data-page-node-id="AFaU0wjBeZBBQ0BdDem9zx">3</span>补充修饰成分并检查拼写</div>
+                </div>
+              </aside>
+            </div>
+          </section>
+
+          <!-- ========== 笔记页 ========== -->
+          <section v-show="currentView === 'notes'" class="view" data-page-node-id="CN80ckXUQShlOhkJ95JrqE">
+            <div class="notes-layout" data-page-node-id="uDadJ11NQM25AqJ6CVkBsx">
+              <section class="note-form-card" data-page-node-id="IJBNEnCQAQ8f5ge8qJvABo">
+                <div class="section-heading small" data-page-node-id="FL8J8tYyOIWh38ePJX6eTf">
+                  <div data-page-node-id="di9EjcQGSxAkMsBOZUZW8K">
+                    <h3 data-page-node-id="ETzYdukvFhCFeQhKFWBWp6">{{ editingNoteId ? '编辑笔记' : '新建笔记' }}</h3>
+                    <p data-page-node-id="FaL7YEZ0KMKADPAqKA4clb">记录易错词、万能句型或课堂重点。</p>
+                  </div>
+                </div>
+                <form @submit.prevent="saveNote" data-page-node-id="izr5hdiCIBXTZ63KW3ZWBB">
+                  <label class="field-label" for="note-title" data-page-node-id="Y7y0O7gd3csU0wHgrv8U4R">标题</label>
+                  <input id="note-title" v-model.trim="noteForm.title" class="text-input" type="text"
+                    maxlength="40" placeholder="例如：常混用的几个动词" data-page-node-id="eN2DiVa2RvgcuF7Eb8PguK" />
+
+                  <label class="field-label" for="note-tag" data-page-node-id="Upj4TJ4ZCig8ZROiJ4SKWB">分类</label>
+                  <select id="note-tag" v-model="noteForm.tag" class="text-input" data-page-node-id="CWhtQ5Yq7OEgJT3C47ODUN">
+                    <option v-for="tag in noteTags" :key="tag" :value="tag" data-page-node-id="512fHeUEBBX8l3c4ynW1fZ">{{ tag }}</option>
+                  </select>
+
+                  <label class="field-label" for="note-content" data-page-node-id="P8BpuvtuvNtzqJlKu1AlPE">内容</label>
+                  <textarea id="note-content" v-model="noteForm.content" class="text-input note-textarea"
+                    rows="7" placeholder="写下你想记住的内容……（Ctrl + Enter 快速保存）"
+                    @keydown.ctrl.enter.prevent="saveNote" @keydown.meta.enter.prevent="saveNote"></textarea>
+
+                  <div class="form-actions" data-page-node-id="FvHm1I6OSMNCcF254T4x1l">
+                    <button type="submit" class="primary-btn" data-page-node-id="Vm8FjWX9zbNNQlYpeYaM9R">
+                      {{ editingNoteId ? '保存修改' : '添加笔记' }}
+                    </button>
+                    <button v-if="editingNoteId" type="button" class="secondary-btn" @click="cancelEdit" data-page-node-id="KmwF8VjWHnyHq5Swj6XSEd">取消编辑</button>
+                  </div>
+                  <p class="form-hint" data-page-node-id="BGnKMpPyWOA9rWhwGBPGsA">
+                    <svg class="icon icon-sm" data-page-node-id="D4TbF01pduXiIx0XfLaYHF"><use href="#icon-shield" data-page-node-id="tTLdI3hDq3fpnhnFCnItbr"></use></svg>
+                    笔记只保存在当前浏览器的 localStorage 中，不会上传到服务器。
+                  </p>
+                </form>
+              </section>
+
+              <section class="note-list-card" data-page-node-id="xwVrgltcYeJcfVPgUmFWIr">
+                <div class="note-list-toolbar" data-page-node-id="saznxg1mHY0YTUcILg9Kk2">
+                  <div class="search-box" data-page-node-id="RYKqTZFnkyfUzeKFSGBGxS">
+                    <svg class="icon" data-page-node-id="RRsHUCkAKSviJRhLmx2nps"><use href="#icon-search" data-page-node-id="a2Emm10xsKXHb3tYIiRyZM"></use></svg>
+                    <input v-model.trim="noteSearch" type="search" placeholder="搜索笔记标题或内容" aria-label="搜索笔记" data-page-node-id="ydPVs8nI0j1QzYfsMRLlTJ" />
+                  </div>
+                  <select v-model="noteTagFilter" class="text-input compact-select" aria-label="按分类筛选笔记" data-page-node-id="g1PB7lo8O0RAdq00QCqvcB">
+                    <option value="全部" data-page-node-id="NkDQRQgCKkJvQF6W8SnI1y">全部分类</option>
+                    <option v-for="tag in noteTags" :key="tag" :value="tag" data-page-node-id="MFVN08TEMKFBC1ShhO8CnN">{{ tag }}</option>
+                  </select>
+                </div>
+
+                <div class="note-list" v-if="filteredNotes.length" data-page-node-id="8bHPLAhM95EjcehYxVx6Sy">
+                  <article class="note-item" v-for="note in filteredNotes" :key="note.id" data-page-node-id="qkscCTJPrfYaN5qB8dEXpa">
+                    <div class="note-item-head" data-page-node-id="LwmZ0dLUzBvRaajGQliHVT">
+                      <h3 data-page-node-id="IpNxRxgpTM2vomkqSpzEqn">{{ note.title }}</h3>
+                      <span class="note-tag" :class="tagClass(note.tag)" data-page-node-id="OJOOJVnjuWoH3NsYzStfpI">{{ note.tag }}</span>
+                    </div>
+                    <p class="note-content" data-page-node-id="NnBbK8OYgVniisgYXGWij1">{{ note.content }}</p>
+                    <div class="note-meta" data-page-node-id="O2oEkUm9wNP6w7pgNIpw8R">
+                      <span data-page-node-id="cjqW3Bu2nFSk8SMtI2BHgB">{{ formatDate(note.updatedAt) }}</span>
+                      <div class="note-btns" data-page-node-id="cRiXqZB5Bj69ITZaElC4V0">
+                        <button type="button" @click="editNote(note)" data-page-node-id="k6tO9FgOtn7mrGLPfjIxHC">编辑</button>
+                        <button type="button" class="danger" @click="deleteNote(note.id)" data-page-node-id="HwZYnEY57cgoAkUwtMHKPv">删除</button>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+
+                <div v-else class="empty-state" data-page-node-id="WeM3CAX8gywS2fjGVpD19K">
+                  <svg class="icon big-icon" data-page-node-id="KB1H6k5m2GkZtgkAXVeZOr"><use href="#icon-note" data-page-node-id="eSol4QdP2s38zxR2GOSQ8O"></use></svg>
+                  <h3 data-page-node-id="vuWSB2eKh2g00DdtQqwVAp">这里还没有笔记</h3>
+                  <p data-page-node-id="o81cVQLo9DctDFfNbIfOrS">{{ notes.length ? '试试调整搜索条件。' : '在左侧写下第一条笔记吧。' }}</p>
+                </div>
+              </section>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- 全局轻提示 -->
+    <transition name="toast" data-page-node-id="YmcLJSs6BdA2HZaG0LfAoA">
+      <div v-if="toastMessage" class="toast" role="status" data-page-node-id="dO6lVrgmf7eGqH1PeuNMWt">
+        <svg class="icon icon-sm" data-page-node-id="juupFvSzioDDFfZcpHuDOn"><use href="#icon-check" data-page-node-id="HO4JYf2WGplEn43sdUtRk8"></use></svg>
+        {{ toastMessage }}
+      </div>
+    </transition>
+  </div>
+
+  <noscript data-page-node-id="gnRFmbEFbLmKhjb80PLY4X">
+    <div class="noscript" data-page-node-id="Ls5wTuXQLaUS5C0oxQfBBR">请开启 JavaScript 后再使用本网站。</div>
+  </noscript>
+
+  <!-- 本地 Vue 3 完整版（含模板编译器），无需联网即可运行 -->
+  <script src="./vendor/vue.global.prod.js"></script>
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
