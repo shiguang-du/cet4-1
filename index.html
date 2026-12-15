@@ -458,8 +458,8 @@
                     <div class="dictation-nav" data-page-node-id="YkNrBIxNBwFi9kmgTirr3E">
                       <button type="button" class="secondary-btn" :disabled="dictationIndex === 0"
                         @click="prevDictation" data-page-node-id="EzevxTLlulB33r2kuryrMt">上一题</button>
-                      <button type="button" class="primary-btn" :disabled="dictationIndex data-page-node-id="owcM5MtEjQUl3cWCeHewub" >= dictationQueue.length - 1"
-                        @click="nextDictation">下一题</button>
+                      <button type="button" class="primary-btn" :disabled="isLastDictation"
+                        @click="nextDictation" data-page-node-id="owcM5MtEjQUl3cWCeHewub">下一题</button>
                     </div>
                   </div>
                 </template>
@@ -471,7 +471,7 @@
                   <p data-page-node-id="b6aMGm8H2oxwedf1biZslB">共 {{ dictationAnsweredCount }} 题，答对 {{ dictationCorrectCount }} 题，正确率 {{ dictationAccuracy }}%。</p>
                   <div v-if="dictationCorrectCount < dictationAnsweredCount" class="finish-review" data-page-node-id="i0vJnv3zsEjJjhPKDk3463">
                     <h3 data-page-node-id="r3pCMm5uUEFLjKbfu50yqT">这些单词还需要加强</h3>
-                    <div class="finish-word" v-for="(item, index) in dictationResults.filter(r = data-page-node-id="B2UHKW368wxGcwRU44c6nL"> !r.correct)" :key="index">
+                    <div class="finish-word" v-for="(item, index) in needsReviewResults" :key="index" data-page-node-id="B2UHKW368wxGcwRU44c6nL">
                       <strong data-page-node-id="S47RbqqaJuHDDG9X8zSgtH">{{ item.word }}</strong>
                       <span data-page-node-id="5ld6efq8sc6GusHLcZGwFG">{{ item.answer }}</span>
                     </div>

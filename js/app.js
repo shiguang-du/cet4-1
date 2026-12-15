@@ -226,6 +226,24 @@
         const word = this.dictationCurrentWord;
         if (!word) return '';
         return this.dictationMode === 'en2cn' ? word.meaning : word.word;
+      },
+
+      /**
+       * 默写是否已到最后一题（用于“下一题”按钮的禁用判断）。
+       * 说明：in-DOM 模板里不能直接写 `dictationIndex >= ...`，
+       * 属性值中的 `>` 会被浏览器 HTML 解析器拆断，故把逻辑挪到 JS。
+       */
+      isLastDictation() {
+        return this.dictationIndex >= this.dictationQueue.length - 1;
+      },
+
+      /**
+       * 本轮需要加强的默写结果（答错或未作答的题目）。
+       * 说明：in-DOM 模板里不能直接写 `dictationResults.filter(r => !r.correct)`，
+       * 箭头函数 `=>` 中的 `>` 同样会破坏 DOM 模板解析，故放到 JS 计算属性。
+       */
+      needsReviewResults() {
+        return this.dictationResults.filter((item) => !item.correct);
       }
     },
 
